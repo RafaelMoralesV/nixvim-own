@@ -30,28 +30,19 @@
       };
 
       servers = {
-        # For C and C++
         clangd.enable = true;
-
-        # For LUA
         lua_ls.enable = true;
-
-        # For LaTeX
-        texlab.enable = true;
-
-        # For Nix
         nixd.enable = true;
-
-        # For GOlang
-        gopls.enable = true;
-
-        # For Dart and Flutter
-        dartls.enable = true;
+        ts_ls.enable = true;
 
         # For PHP
         phpactor = {
           enable = true;
-          filetypes = [ "php" "phtml" "blade" ];
+          filetypes = [
+            "php"
+            "phtml"
+            "blade"
+          ];
         };
 
         # For Rust

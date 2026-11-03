@@ -9,7 +9,12 @@
       };
       clang_format.enable = true;
       nixfmt.enable = true;
-      prettierd.enable = true;
+
+      prettierd = {
+        enable = true;
+        disableTsServerFormatter = true;
+      };
+
       pint = {
         enable = true;
         package = null;
