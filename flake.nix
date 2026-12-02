@@ -30,7 +30,11 @@
           # NixVim Module.
           nixvimModule = {
             inherit system; # or alternatively, set `pkgs`
-            module = import ./config; # import the module directly
+            module = {
+              imports = [ ./config ];
+              # We make nixvim follow our nixpkgs, so say so explicitly (silences nixvim's warning).
+              nixpkgs.source = inputs.nixpkgs;
+            };
             # You can use `extraSpecialArgs` to pass additional arguments to your module files
             extraSpecialArgs = { inherit inputs; };
           };
