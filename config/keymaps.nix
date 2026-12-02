@@ -87,5 +87,11 @@ in {
       { "K" = ":m '<-2<CR>gv=gv"; }
       { "J" = ":m '>+1<CR>gv=gv"; }
     ];
-  in lib.nixvim.keymaps.mkKeymaps { options.silent = true; } (normal ++ visual);
+
+    # Native commenting (Neovim 0.10+); remap so gc/gcc resolve to the built-in mappings.
+    comment = [
+      { mode = "n"; key = "<leader>/"; action = "gcc"; options.remap = true; options.desc = "Toggle comment"; }
+      { mode = "v"; key = "<leader>/"; action = "gc"; options.remap = true; options.desc = "Toggle comment"; }
+    ];
+  in comment ++ lib.nixvim.keymaps.mkKeymaps { options.silent = true; } (normal ++ visual);
 }

@@ -1,14 +1,5 @@
-{ inputs, pkgs, ... }:
+{ ... }:
 {
-  imports = [
-    #inputs.nixvim.homeManagerModules.nixvim
-    ./options.nix
-    ./keymaps.nix
-    ./completion.nix
-
-    ./plugins
-  ];
-
   config = {
     nixpkgs.config.allowUnfree = true;
 

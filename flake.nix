@@ -4,6 +4,7 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     flake-parts.url = "github:hercules-ci/flake-parts";
+    import-tree.url = "github:vic/import-tree";
 
     nixvim = {
       url = "github:nix-community/nixvim";
@@ -31,7 +32,7 @@
           nixvimModule = {
             inherit system; # or alternatively, set `pkgs`
             module = {
-              imports = [ ./config ];
+              imports = [ (inputs.import-tree ./config) ];
               # We make nixvim follow our nixpkgs, so say so explicitly (silences nixvim's warning).
               nixpkgs.source = inputs.nixpkgs;
             };

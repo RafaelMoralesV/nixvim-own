@@ -15,7 +15,7 @@
 
   diagnostic.settings = {
     virtual_text = false;
-    virtual_lines.only_current_line = true;
+    virtual_lines.current_line = true; # native since Neovim 0.11
   };
 
   opts = {
